@@ -508,18 +508,20 @@ s_pooled_nc = math.sqrt(((len(c9_vals_nc) - 1) * c9_std_nc**2 +
                         (len(iso_vals_nc) - 1) * iso_std_nc**2) /
                         (len(c9_vals_nc) + len(iso_vals_nc) - 2))
 cohen_d_nc = (iso_mean_nc - c9_mean_nc) / s_pooled_nc
+cohen_d_nc = abs(cohen_d_nc)
 
 # Cohen's d for nuclear intensity
 s_pooled_nuc = math.sqrt(((len(c9_vals_nuc) - 1) * c9_std_nuc**2 +
                          (len(iso_vals_nuc) - 1) * iso_std_nuc**2) /
                          (len(c9_vals_nuc) + len(iso_vals_nuc) - 2))
 cohen_d_nuc = (iso_mean_nuc - c9_mean_nuc) / s_pooled_nuc
-
+cohen_d_nuc = abs(cohen_d_nuc)
 # Cohen's d for cytoplasmic intensity
 s_pooled_cyt = math.sqrt(((len(c9_vals_cyt) - 1) * c9_std_cyt**2 +
                          (len(iso_vals_cyt) - 1) * iso_std_cyt**2) /
                          (len(c9_vals_cyt) + len(iso_vals_cyt) - 2))
 cohen_d_cyt = (iso_mean_cyt - c9_mean_cyt) / s_pooled_cyt
+cohen_d_cyt = abs(cohen_d_cyt)
 
 print("N/C RATIO:")
 print(f"  Cohen's d: {cohen_d_nc:.3f}")
